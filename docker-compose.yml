@@ -1,0 +1,18 @@
+services:
+  webhook-lab:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      ADMIN_TOKEN: dev-admin-token
+      DATABASE_URL: file:./data/webhook-lab.sqlite
+      PORT: 8787
+      PUBLIC_ORIGIN: http://localhost:8787
+      BODY_MAX_BYTES: "1048576"
+      SSRF_PROTECT: "false"
+      LOG_LEVEL: info
+    volumes:
+      - webhook-lab-data:/app/data
+
+volumes:
+  webhook-lab-data:

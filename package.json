@@ -1,0 +1,29 @@
+{
+  "name": "webhook-lab",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Capture, verify, retry, and replay HTTP webhooks with a delivery inspector UI.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint .",
+    "dev:api": "npm run dev --workspace apps/api",
+    "dev:web": "npm run dev --workspace apps/web"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "drizzle-orm": "^0.45.2",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2"
+  }
+}
